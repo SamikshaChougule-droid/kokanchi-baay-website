@@ -1,0 +1,877 @@
+
+/* =========================================================
+   KOKANCHI BAAY
+   PREMIUM ANIMATION SYSTEM
+========================================================= */
+
+
+/* =========================================================
+   1. ANIMATION VARIABLES
+========================================================= */
+
+:root {
+
+  --motion-fast: 250ms;
+
+  --motion-normal: 450ms;
+
+  --motion-slow: 800ms;
+
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+/* =========================================================
+   2. FADE ANIMATIONS
+========================================================= */
+
+@keyframes kbFadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes kbFadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes kbFadeDown {
+
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes kbFadeLeft {
+
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+@keyframes kbFadeRight {
+
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+/* =========================================================
+   3. HERO ANIMATIONS
+========================================================= */
+
+@keyframes kbHeroZoom {
+
+  from {
+    opacity: 0.5;
+    transform: scale(1.12);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+}
+
+
+@keyframes kbHeroText {
+
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+}
+
+
+@keyframes kbHeroSubtitle {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+@keyframes kbHeroGlow {
+
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+
+}
+
+
+.kb-hero-image {
+
+  animation:
+    kbHeroZoom 1.6s var(--motion-ease) both;
+
+}
+
+
+.kb-hero-heading {
+
+  animation:
+    kbHeroText 1s 0.2s var(--motion-ease) both;
+
+}
+
+
+.kb-hero-description {
+
+  animation:
+    kbHeroSubtitle 0.9s 0.5s var(--motion-ease) both;
+
+}
+
+
+.kb-hero-actions {
+
+  animation:
+    kbFadeUp 0.9s 0.7s var(--motion-ease) both;
+
+}
+
+
+/* =========================================================
+   4. FLOATING DECORATIVE ELEMENTS
+========================================================= */
+
+@keyframes kbFloat {
+
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(5deg);
+  }
+
+}
+
+
+@keyframes kbFloatSlow {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+
+}
+
+
+@keyframes kbRotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+@keyframes kbSway {
+
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+
+}
+
+
+.kb-floating {
+
+  animation:
+    kbFloat 5s ease-in-out infinite;
+
+}
+
+
+.kb-floating-slow {
+
+  animation:
+    kbFloatSlow 8s ease-in-out infinite;
+
+}
+
+
+.kb-rotating {
+
+  animation:
+    kbRotate 25s linear infinite;
+
+}
+
+
+.kb-swaying {
+
+  transform-origin: bottom center;
+
+  animation:
+    kbSway 4s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   5. FOOD IMAGE ANIMATIONS
+========================================================= */
+
+.kb-food-image {
+
+  overflow: hidden;
+
+}
+
+
+.kb-food-image img {
+
+  transition:
+    transform 900ms var(--motion-ease),
+    filter 600ms ease;
+
+}
+
+
+.kb-food-image:hover img {
+
+  transform: scale(1.09);
+
+  filter: saturate(1.12);
+
+}
+
+
+.kb-food-card {
+
+  transition:
+    transform 450ms var(--motion-ease),
+    box-shadow 450ms ease;
+
+}
+
+
+.kb-food-card:hover {
+
+  transform: translateY(-9px);
+
+  box-shadow:
+    0 20px 45px rgba(73, 53, 39, 0.14);
+
+}
+
+
+/* =========================================================
+   6. FOOD CAROUSEL ANIMATIONS
+========================================================= */
+
+@keyframes kbSlideProgress {
+
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+
+}
+
+
+.kb-carousel-track {
+
+  display: flex;
+
+  will-change: transform;
+
+}
+
+
+.kb-carousel-slide {
+
+  flex-shrink: 0;
+
+}
+
+
+.kb-carousel-progress {
+
+  height: 3px;
+
+  overflow: hidden;
+
+  background: var(--cream-dark);
+
+}
+
+
+.kb-carousel-progress span {
+
+  display: block;
+
+  height: 100%;
+
+  background: var(--terracotta);
+
+}
+
+
+/* =========================================================
+   7. BUTTON ANIMATIONS
+========================================================= */
+
+.kb-animated-button {
+
+  position: relative;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+}
+
+
+.kb-animated-button::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(255, 255, 255, 0.16);
+
+  transform: translateX(-110%);
+
+  transition:
+    transform 550ms var(--motion-ease);
+
+  z-index: -1;
+
+}
+
+
+.kb-animated-button:hover::before {
+
+  transform: translateX(0);
+
+}
+
+
+.kb-animated-button:hover {
+
+  transform: translateY(-3px);
+
+}
+
+
+.kb-animated-button:active {
+
+  transform: scale(0.97);
+
+}
+
+
+/* =========================================================
+   8. NAVIGATION ANIMATIONS
+========================================================= */
+
+.kb-nav-link {
+
+  position: relative;
+
+}
+
+
+.kb-nav-link::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -7px;
+
+  width: 0;
+
+  height: 2px;
+
+  background: var(--terracotta);
+
+  transition:
+    width 350ms var(--motion-ease);
+
+}
+
+
+.kb-nav-link:hover::after,
+.kb-nav-link.active::after {
+
+  width: 100%;
+
+}
+
+
+.kb-navbar {
+
+  transition:
+    background 350ms ease,
+    box-shadow 350ms ease,
+    height 350ms ease;
+
+}
+
+
+/* =========================================================
+   9. SCROLL REVEAL ANIMATIONS
+========================================================= */
+
+.kb-reveal {
+
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  transition:
+    opacity 800ms var(--motion-ease),
+    transform 800ms var(--motion-ease);
+
+}
+
+
+.kb-reveal.is-visible {
+
+  opacity: 1;
+
+  transform: translateY(0);
+
+}
+
+
+.kb-reveal-left {
+
+  opacity: 0;
+
+  transform: translateX(-45px);
+
+  transition:
+    opacity 800ms var(--motion-ease),
+    transform 800ms var(--motion-ease);
+
+}
+
+
+.kb-reveal-left.is-visible {
+
+  opacity: 1;
+
+  transform: translateX(0);
+
+}
+
+
+.kb-reveal-right {
+
+  opacity: 0;
+
+  transform: translateX(45px);
+
+  transition:
+    opacity 800ms var(--motion-ease),
+    transform 800ms var(--motion-ease);
+
+}
+
+
+.kb-reveal-right.is-visible {
+
+  opacity: 1;
+
+  transform: translateX(0);
+
+}
+
+
+.kb-reveal-scale {
+
+  opacity: 0;
+
+  transform: scale(0.92);
+
+  transition:
+    opacity 800ms ease,
+    transform 800ms var(--motion-ease);
+
+}
+
+
+.kb-reveal-scale.is-visible {
+
+  opacity: 1;
+
+  transform: scale(1);
+
+}
+
+
+/* =========================================================
+   10. STAGGERED ELEMENTS
+========================================================= */
+
+.kb-stagger > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.kb-stagger > *:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.kb-stagger > *:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+.kb-stagger > *:nth-child(4) {
+  transition-delay: 300ms;
+}
+
+.kb-stagger > *:nth-child(5) {
+  transition-delay: 400ms;
+}
+
+.kb-stagger > *:nth-child(6) {
+  transition-delay: 500ms;
+}
+
+
+/* =========================================================
+   11. DECORATIVE SHAPES
+========================================================= */
+
+@keyframes kbPulse {
+
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes kbSoftGlow {
+
+  0%, 100% {
+    box-shadow:
+      0 0 0 rgba(233, 154, 72, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgba(233, 154, 72, 0.25);
+  }
+
+}
+
+
+.kb-pulse {
+
+  animation:
+    kbPulse 3s ease-in-out infinite;
+
+}
+
+
+.kb-soft-glow {
+
+  animation:
+    kbSoftGlow 4s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   12. MARQUEE ANIMATION
+========================================================= */
+
+@keyframes kbMarquee {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+
+.kb-marquee {
+
+  display: flex;
+
+  width: max-content;
+
+  animation:
+    kbMarquee 30s linear infinite;
+
+}
+
+
+.kb-marquee:hover {
+
+  animation-play-state: paused;
+
+}
+
+
+/* =========================================================
+   13. LOADING ANIMATIONS
+========================================================= */
+
+@keyframes kbSpinner {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+@keyframes kbShimmer {
+
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+
+}
+
+
+.kb-spinner {
+
+  width: 35px;
+
+  height: 35px;
+
+  border: 3px solid var(--cream-dark);
+
+  border-top-color: var(--terracotta);
+
+  border-radius: 50%;
+
+  animation:
+    kbSpinner 0.8s linear infinite;
+
+}
+
+
+.kb-skeleton {
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--cream-dark) 25%,
+      var(--cream-light) 50%,
+      var(--cream-dark) 75%
+    );
+
+  background-size: 1000px 100%;
+
+  animation:
+    kbShimmer 2s infinite linear;
+
+}
+
+
+/* =========================================================
+   14. MENU FILTER ANIMATIONS
+========================================================= */
+
+.kb-menu-item {
+
+  transition:
+    opacity 300ms ease,
+    transform 350ms var(--motion-ease);
+
+}
+
+
+.kb-menu-filter {
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+
+}
+
+
+.kb-menu-filter:hover {
+
+  transform: translateY(-2px);
+
+}
+
+
+/* =========================================================
+   15. PAGE TRANSITION SUPPORT
+========================================================= */
+
+.kb-page-enter {
+
+  animation:
+    kbFadeUp 650ms var(--motion-ease) both;
+
+}
+
+
+.kb-page-exit {
+
+  animation:
+    kbFadeIn 250ms ease reverse both;
+
+}
+
+
+/* =========================================================
+   16. RESPONSIVE MOTION
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .kb-food-card:hover {
+
+    transform: translateY(-4px);
+
+  }
+
+  .kb-floating-slow {
+
+    animation-duration: 10s;
+
+  }
+
+  .kb-marquee {
+
+    animation-duration: 38s;
+
+  }
+
+}
+
+
+/* =========================================================
+   17. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+
+  }
+
+  .kb-reveal,
+  .kb-reveal-left,
+  .kb-reveal-right,
+  .kb-reveal-scale {
+
+    opacity: 1;
+
+    transform: none;
+
+  }
+
+}

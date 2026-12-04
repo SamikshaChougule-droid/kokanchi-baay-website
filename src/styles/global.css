@@ -1,0 +1,1071 @@
+
+/* =========================================================
+   KOKANCHI BAAY
+   PREMIUM KONKAN RESTAURANT WEBSITE
+   GLOBAL DESIGN SYSTEM
+========================================================= */
+
+
+/* =========================================================
+   1. GOOGLE FONTS
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap');
+
+
+/* =========================================================
+   2. ROOT COLOUR SYSTEM
+========================================================= */
+
+:root {
+
+  /* Main Konkan colours */
+
+  --coconut-cream: #F8EBD2;
+
+  --konkan-green: #637B50;
+
+  --terracotta: #B85C3D;
+
+  --kokum-orange: #E99A48;
+
+  --turmeric: #F1D16A;
+
+  --coconut-brown: #493527;
+
+
+  /* Extended colour shades */
+
+  --cream-light: #FFF9ED;
+
+  --cream-dark: #EEDDBD;
+
+  --green-dark: #40583B;
+
+  --green-light: #84986A;
+
+  --green-soft: #DCE5CC;
+
+  --terracotta-dark: #97472F;
+
+  --orange-light: #F6C47E;
+
+  --turmeric-light: #F8E7A6;
+
+  --brown-light: #755C47;
+
+  --brown-muted: #967D65;
+
+
+  /* Surface colours */
+
+  --background: var(--coconut-cream);
+
+  --surface: #FFFDF7;
+
+  --surface-green: #E8EDDE;
+
+  --surface-orange: #F9E5CC;
+
+  --surface-pink: #F1D9CB;
+
+
+  /* Text colours */
+
+  --text-primary: var(--coconut-brown);
+
+  --text-secondary: #806B55;
+
+  --text-light: #FFF8E9;
+
+  --text-muted: #A18C73;
+
+
+  /* Borders */
+
+  --border-light: #E7D8BE;
+
+  --border-green: #C8D4B7;
+
+
+  /* Typography */
+
+  --font-body: 'DM Sans', sans-serif;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+
+  --font-marathi: 'Tiro Devanagari Marathi', serif;
+
+
+  /* Font weights */
+
+  --weight-regular: 400;
+
+  --weight-medium: 500;
+
+  --weight-semibold: 600;
+
+  --weight-bold: 700;
+
+  --weight-extrabold: 800;
+
+
+  /* Border radius */
+
+  --radius-xs: 6px;
+
+  --radius-sm: 10px;
+
+  --radius-md: 16px;
+
+  --radius-lg: 24px;
+
+  --radius-xl: 32px;
+
+  --radius-2xl: 42px;
+
+  --radius-full: 999px;
+
+
+  /* Shadows */
+
+  --shadow-soft:
+    0 5px 20px rgba(73, 53, 39, 0.06);
+
+  --shadow-card:
+    0 12px 35px rgba(73, 53, 39, 0.09);
+
+  --shadow-hover:
+    0 20px 50px rgba(73, 53, 39, 0.15);
+
+  --shadow-green:
+    0 12px 30px rgba(99, 123, 80, 0.18);
+
+  --shadow-orange:
+    0 10px 25px rgba(233, 154, 72, 0.22);
+
+
+  /* Layout */
+
+  --container-width: 1320px;
+
+  --page-padding: 7%;
+
+  --header-height: 88px;
+
+
+  /* Animation */
+
+  --transition-fast: 0.2s ease;
+
+  --transition-normal: 0.35s ease;
+
+  --transition-smooth:
+    0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+/* =========================================================
+   3. UNIVERSAL RESET
+========================================================= */
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+
+html {
+
+  scroll-behavior: smooth;
+
+  scroll-padding-top: 100px;
+
+}
+
+
+body {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  background: var(--coconut-cream);
+
+  color: var(--coconut-brown);
+
+  font-family: var(--font-body);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+
+}
+
+
+/* =========================================================
+   4. ROOT APPLICATION
+========================================================= */
+
+#root {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+}
+
+
+.kb-app {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  overflow: clip;
+
+  position: relative;
+
+  background: var(--coconut-cream);
+
+}
+
+
+.kb-main {
+
+  width: 100%;
+
+  min-height: 70vh;
+
+  position: relative;
+
+}
+
+
+/* =========================================================
+   5. TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+  font-family: var(--font-heading);
+
+  font-weight: var(--weight-medium);
+
+  line-height: 1.15;
+
+  color: var(--coconut-brown);
+
+}
+
+
+h1 {
+
+  font-size: clamp(48px, 7vw, 96px);
+
+  letter-spacing: -2px;
+
+}
+
+
+h2 {
+
+  font-size: clamp(36px, 5vw, 64px);
+
+  letter-spacing: -1px;
+
+}
+
+
+h3 {
+
+  font-size: clamp(23px, 3vw, 34px);
+
+}
+
+
+h4 {
+
+  font-size: 21px;
+
+}
+
+
+p {
+
+  color: var(--text-secondary);
+
+  line-height: 1.85;
+
+}
+
+
+strong {
+
+  font-weight: var(--weight-bold);
+
+}
+
+
+.marathi-site,
+.marathi-text {
+
+  font-family: var(--font-marathi);
+
+}
+
+
+/* =========================================================
+   6. LINKS AND BUTTONS
+========================================================= */
+
+a {
+
+  color: inherit;
+
+  text-decoration: none;
+
+  transition:
+    color var(--transition-normal);
+
+}
+
+
+button {
+
+  font-family: var(--font-body);
+
+  border: none;
+
+  outline: none;
+
+  cursor: pointer;
+
+}
+
+
+button:disabled {
+
+  cursor: not-allowed;
+
+  opacity: 0.5;
+
+}
+
+
+.kb-button {
+
+  min-height: 52px;
+
+  padding: 0 25px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  border-radius: var(--radius-full);
+
+  font-size: 12px;
+
+  font-weight: var(--weight-bold);
+
+  letter-spacing: 0.3px;
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background var(--transition-normal);
+
+}
+
+
+.kb-button:hover {
+
+  transform: translateY(-4px);
+
+}
+
+
+.kb-button-primary {
+
+  background: var(--terracotta);
+
+  color: white;
+
+  box-shadow: var(--shadow-soft);
+
+}
+
+
+.kb-button-primary:hover {
+
+  background: var(--terracotta-dark);
+
+  box-shadow: var(--shadow-hover);
+
+}
+
+
+.kb-button-green {
+
+  background: var(--konkan-green);
+
+  color: white;
+
+}
+
+
+.kb-button-green:hover {
+
+  background: var(--green-dark);
+
+  box-shadow: var(--shadow-green);
+
+}
+
+
+.kb-button-orange {
+
+  background: var(--kokum-orange);
+
+  color: var(--coconut-brown);
+
+}
+
+
+.kb-button-orange:hover {
+
+  background: var(--turmeric);
+
+  box-shadow: var(--shadow-orange);
+
+}
+
+
+.kb-button-outline {
+
+  background: transparent;
+
+  border: 1px solid var(--konkan-green);
+
+  color: var(--konkan-green);
+
+}
+
+
+.kb-button-outline:hover {
+
+  background: var(--konkan-green);
+
+  color: white;
+
+}
+
+
+/* =========================================================
+   7. PAGE CONTAINERS
+========================================================= */
+
+.kb-container {
+
+  width: min(
+    calc(100% - 2 * var(--page-padding)),
+    var(--container-width)
+  );
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+}
+
+
+.kb-section {
+
+  width: 100%;
+
+  padding: 100px 0;
+
+  position: relative;
+
+}
+
+
+.kb-section-cream {
+
+  background: var(--coconut-cream);
+
+}
+
+
+.kb-section-white {
+
+  background: var(--cream-light);
+
+}
+
+
+.kb-section-green {
+
+  background: var(--konkan-green);
+
+}
+
+
+.kb-section-orange {
+
+  background: var(--surface-orange);
+
+}
+
+
+/* =========================================================
+   8. SECTION HEADINGS
+========================================================= */
+
+.kb-section-heading {
+
+  max-width: 760px;
+
+  margin-bottom: 48px;
+
+}
+
+
+.kb-section-heading.center {
+
+  text-align: center;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+}
+
+
+.kb-eyebrow {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--terracotta);
+
+  font-size: 10px;
+
+  font-weight: var(--weight-extrabold);
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+}
+
+
+.kb-eyebrow::before {
+
+  content: "";
+
+  width: 26px;
+
+  height: 2px;
+
+  background: var(--kokum-orange);
+
+}
+
+
+.kb-section-title {
+
+  margin-top: 15px;
+
+  margin-bottom: 15px;
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(38px, 5vw, 65px);
+
+  color: var(--coconut-brown);
+
+  line-height: 1.12;
+
+}
+
+
+.kb-section-description {
+
+  max-width: 560px;
+
+  font-size: 13px;
+
+  line-height: 2;
+
+  color: var(--text-secondary);
+
+}
+
+
+/* =========================================================
+   9. COLOUR DECORATION ELEMENTS
+========================================================= */
+
+.kb-text-green {
+
+  color: var(--konkan-green);
+
+}
+
+
+.kb-text-terracotta {
+
+  color: var(--terracotta);
+
+}
+
+
+.kb-text-orange {
+
+  color: var(--kokum-orange);
+
+}
+
+
+.kb-text-turmeric {
+
+  color: var(--turmeric);
+
+}
+
+
+.kb-text-cream {
+
+  color: var(--coconut-cream);
+
+}
+
+
+.kb-text-brown {
+
+  color: var(--coconut-brown);
+
+}
+
+
+.kb-bg-green {
+
+  background: var(--konkan-green);
+
+}
+
+
+.kb-bg-terracotta {
+
+  background: var(--terracotta);
+
+}
+
+
+.kb-bg-orange {
+
+  background: var(--kokum-orange);
+
+}
+
+
+.kb-bg-turmeric {
+
+  background: var(--turmeric);
+
+}
+
+
+.kb-bg-cream {
+
+  background: var(--coconut-cream);
+
+}
+
+
+.kb-bg-brown {
+
+  background: var(--coconut-brown);
+
+}
+
+
+/* =========================================================
+   10. IMAGES
+========================================================= */
+
+img {
+
+  display: block;
+
+  max-width: 100%;
+
+}
+
+
+.kb-image {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+
+.kb-image-rounded {
+
+  border-radius: var(--radius-lg);
+
+}
+
+
+.kb-image-circle {
+
+  border-radius: 50%;
+
+}
+
+
+/* =========================================================
+   11. SELECTION
+========================================================= */
+
+::selection {
+
+  background: var(--turmeric);
+
+  color: var(--coconut-brown);
+
+}
+
+
+/* =========================================================
+   12. SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+
+  width: 9px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+  background: var(--cream-dark);
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+  background: var(--konkan-green);
+
+  border: 2px solid var(--cream-dark);
+
+  border-radius: var(--radius-full);
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: var(--terracotta);
+
+}
+
+
+/* =========================================================
+   13. FOCUS ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+
+  outline: 3px solid var(--kokum-orange);
+
+  outline-offset: 4px;
+
+}
+
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+
+  outline: none;
+
+}
+
+
+/* =========================================================
+   14. GENERAL UTILITIES
+========================================================= */
+
+.kb-flex {
+
+  display: flex;
+
+}
+
+
+.kb-flex-center {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+.kb-flex-between {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+}
+
+
+.kb-grid {
+
+  display: grid;
+
+}
+
+
+.kb-relative {
+
+  position: relative;
+
+}
+
+
+.kb-overflow-hidden {
+
+  overflow: hidden;
+
+}
+
+
+.kb-text-center {
+
+  text-align: center;
+
+}
+
+
+.kb-mt-1 {
+
+  margin-top: 10px;
+
+}
+
+
+.kb-mt-2 {
+
+  margin-top: 20px;
+
+}
+
+
+.kb-mt-3 {
+
+  margin-top: 30px;
+
+}
+
+
+.kb-mb-1 {
+
+  margin-bottom: 10px;
+
+}
+
+
+.kb-mb-2 {
+
+  margin-bottom: 20px;
+
+}
+
+
+.kb-mb-3 {
+
+  margin-bottom: 30px;
+
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1024px) {
+
+  :root {
+
+    --page-padding: 5%;
+
+    --header-height: 78px;
+
+  }
+
+
+  .kb-section {
+
+    padding: 80px 0;
+
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  :root {
+
+    --page-padding: 5%;
+
+    --header-height: 72px;
+
+  }
+
+
+  body {
+
+    font-size: 13px;
+
+  }
+
+
+  h1 {
+
+    font-size: clamp(43px, 11vw, 65px);
+
+    letter-spacing: -1px;
+
+  }
+
+
+  h2 {
+
+    font-size: clamp(33px, 8vw, 48px);
+
+  }
+
+
+  .kb-section {
+
+    padding: 65px 0;
+
+  }
+
+
+  .kb-section-heading {
+
+    margin-bottom: 32px;
+
+  }
+
+
+  .kb-button {
+
+    min-height: 47px;
+
+    padding: 0 19px;
+
+    font-size: 11px;
+
+  }
+
+
+}
+
+
+@media (max-width: 480px) {
+
+  :root {
+
+    --page-padding: 4.5%;
+
+  }
+
+
+  .kb-section {
+
+    padding: 52px 0;
+
+  }
+
+
+  .kb-section-title {
+
+    font-size: 36px;
+
+  }
+
+
+  .kb-eyebrow {
+
+    font-size: 8px;
+
+    letter-spacing: 1.4px;
+
+  }
+
+
+}
+
+
+/* =========================================================
+   16. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+  }
+
+}
